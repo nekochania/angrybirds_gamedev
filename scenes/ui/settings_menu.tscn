@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bwiwqbk55tr3m"]
+
+[ext_resource type="Script" uid="uid://cx37hnx036k10" path="res://scripts/ui/settings_menu.gd" id="1_qwcqe"]
+
+[node name="SettingsMenu" type="CanvasLayer" unique_id=1387755079]
+process_mode = 3
+script = ExtResource("1_qwcqe")
+
+[node name="Overlay" type="Control" parent="." unique_id=1160191465]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Overlay" unique_id=552378167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=1520313376]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer" unique_id=646123561]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=446722572]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=737290121]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Sound Effects"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1988556849]
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1228784613]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="Overlay/CenterContainer/VBoxContainer" unique_id=770363221]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1672876551]
+layout_mode = 2
+text = "back"

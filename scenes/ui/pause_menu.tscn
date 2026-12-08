@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c0h50b81iqbi5"]
+
+[ext_resource type="Script" uid="uid://d30fsrqqi6x7k" path="res://scripts/ui/pause_menu.gd" id="1_6tw0m"]
+[ext_resource type="PackedScene" uid="uid://bwiwqbk55tr3m" path="res://scenes/ui/settings_menu.tscn" id="2_0lmf7"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=126937101]
+process_mode = 3
+layer = 10
+script = ExtResource("1_6tw0m")
+
+[node name="Overlay" type="Control" parent="." unique_id=108189355]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Overlay" unique_id=681137193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=697939899]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer" unique_id=429708910]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=2141613379]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=2006911912]
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=619424917]
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Settings"
+
+[node name="RestartButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1829332694]
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Restart"
+
+[node name="MenuButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1353867577]
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="SettingsMenu" parent="Overlay" unique_id=1387755079 instance=ExtResource("2_0lmf7")]
+visible = false

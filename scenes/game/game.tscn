@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ckj0rluy2bjye"]
+
+[ext_resource type="PackedScene" uid="uid://bpgdht3yu0mre" path="res://scenes/ui/result_menu.tscn" id="1_7h61r"]
+[ext_resource type="PackedScene" uid="uid://c0h50b81iqbi5" path="res://scenes/ui/pause_menu.tscn" id="2_0sr1o"]
+
+[node name="Game" type="Control" unique_id=1488456762]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultMenu" parent="." unique_id=1279436316 instance=ExtResource("1_7h61r")]
+visible = false
+
+[node name="PauseMenu" parent="." unique_id=126937101 instance=ExtResource("2_0sr1o")]
+visible = false
