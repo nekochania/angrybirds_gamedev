@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/block.gd" id="block"]
+
+[node name="Block" type="RigidBody2D"]
+max_contacts_reported = 8
+contact_monitor = true
+script = ExtResource("block")
+
+[connection signal="body_entered" from="." to="." method="_contact"]

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/projectile.gd" id="logic"]
+[sub_resource type="CircleShape2D" id="sphere"]
+radius = 11.0
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(1,1,1,0,1,1,1,0.7)
+
+[node name="Projectile" type="CharacterBody2D"]
+top_level = true
+visible = false
+collision_layer = 0
+script = ExtResource("logic")
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("sphere")
+[node name="Flask" type="Sprite2D" parent="."]
+scale = Vector2(2,2)
+
+[node name="Trail" type="Line2D" parent="."]
+top_level = true
+gradient = SubResource("fade")
+width = 6.0

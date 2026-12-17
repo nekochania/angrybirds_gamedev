@@ -1,0 +1,65 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/sprites/launcher/slingshot_32x32_8views.png" id="sling"]
+
+[ext_resource type="SpriteFrames" path="res://assets/sprites/girl_frames.tres" id="girl"]
+
+[ext_resource type="Script" path="res://scripts/game/sling.gd" id="logic"]
+[sub_resource type="Gradient" id="dot"]
+offsets = PackedFloat32Array(0,0.22,0.25,1)
+colors = PackedColorArray(1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0)
+[sub_resource type="GradientTexture2D" id="pattern"]
+gradient = SubResource("dot")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5,0.5)
+fill_to = Vector2(1,0.5)
+[sub_resource type="Gradient" id="ring"]
+offsets = PackedFloat32Array(0,0.82,0.86,0.92,0.94,1)
+colors = PackedColorArray(1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0)
+[sub_resource type="GradientTexture2D" id="halo"]
+gradient = SubResource("ring")
+width = 50
+height = 50
+fill = 1
+fill_from = Vector2(0.5,0.5)
+fill_to = Vector2(1,0.5)
+[node name="Sling" type="Marker2D"]
+script = ExtResource("logic")
+
+[node name="Girl" type="AnimatedSprite2D" parent="."]
+position = Vector2(-77,3)
+scale = Vector2(4,4)
+sprite_frames = ExtResource("girl")
+animation = &"idle"
+autoplay = "idle"
+
+
+
+[node name="Frame" type="Sprite2D" parent="."]
+position = Vector2(0,30)
+scale = Vector2(3,3)
+texture = ExtResource("sling")
+vframes = 8
+
+[node name="Elastic" type="Line2D" parent="."]
+width = 3.0
+points = PackedVector2Array(-18,0,0,0,18,0)
+default_color = Color(0.94,0.65,0.35,1)
+
+[node name="Bottle" type="Sprite2D" parent="."]
+scale = Vector2(2,2)
+visible = false
+
+[node name="Halo" type="Sprite2D" parent="Bottle"]
+texture = SubResource("halo")
+scale = Vector2(0.5,0.5)
+
+[node name="Aim" type="Line2D" parent="."]
+visible = false
+texture_repeat = 2
+texture_mode = 1
+width = 22.0
+texture = SubResource("pattern")
+default_color = Color(1,0.88,0.66,1)
+z_index = 1

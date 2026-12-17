@@ -1,0 +1,12 @@
+CC0 1.0 Universal (Public Domain Dedication)
+
+All PNG sprite sheets, pixel-art sprites, and helper scripts inside
+"Free 2D Boss Fight Pixel FX Starter Pack" are dedicated to the public
+domain under CC0 1.0.
+
+You may copy, modify, distribute, and use all assets in commercial and
+non-commercial video games, prototypes, game jams, and trailers without
+asking permission or giving credit.
+
+Created with the 3-in-1 Indie 2D Studio Suite v2.1.1:
+https://lorialck.gumroad.com/l/indie-2d-fx-bundle

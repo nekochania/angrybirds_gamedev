@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game/parts/metal.tscn" id="metal"]
+
+[node name="Art" instance=ExtResource("metal")]
+
+[node name="Texture" parent="." index="0"]
+modulate = Color(1.08,1.6,1.32,1)
+
+[node name="Cracked" parent="." index="1"]
+modulate = Color(1.08,1.6,1.32,1)

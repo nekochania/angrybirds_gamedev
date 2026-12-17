@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/game/ignis.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/reagents/ignis.tres" id="flask"]
+
+[resource]
+script = ExtResource("logic")
+texture = ExtResource("flask")
+tint = Color(1, 0.46666667, 0.30588235, 1)
+impact = &"ignis"
+shortcut = &"select_ignis"

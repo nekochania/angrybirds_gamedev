@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dark_dwellers/marker.png" id="arrow"]
+
+[node name="Marker" type="Sprite2D"]
+texture = ExtResource("arrow")
+hframes = 4
+frame = 1
+self_modulate = Color(1.8,1.55,1.14,1)

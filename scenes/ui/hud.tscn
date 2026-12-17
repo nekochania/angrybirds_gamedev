@@ -1,0 +1,113 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="script"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dark_dwellers/flask_slot.png" id="slots"]
+[sub_resource type="StyleBoxTexture" id="empty"]
+texture = ExtResource("slots")
+region_rect = Rect2(128,0,32,32)
+texture_margin_left = 8
+texture_margin_right = 8
+texture_margin_top = 8
+texture_margin_bottom = 8
+modulate_color = Color(0.74,0.69,0.79,0.84)
+[sub_resource type="StyleBoxTexture" id="marked"]
+texture = ExtResource("slots")
+region_rect = Rect2(32,0,32,32)
+texture_margin_left = 8
+texture_margin_right = 8
+texture_margin_top = 8
+texture_margin_bottom = 8
+modulate_color = Color(1,1,1,1)
+[node name="HUD" type="CanvasLayer"]
+layer = 3
+script = ExtResource("script")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 22.0
+offset_right = 550.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(1,0.88,0.7,1)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+text = "The Nursery"
+
+[node name="Stock" type="HBoxContainer" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -304.0
+offset_top = 16.0
+offset_right = -28.0
+offset_bottom = 68.0
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="ignis" type="Button" parent="Stock"]
+custom_minimum_size = Vector2(78,52)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "2"
+expand_icon = true
+alignment = 2
+theme_override_constants/icon_max_width = 32
+theme_override_constants/h_separation = 10
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.93,0.86,0.74,1)
+theme_override_colors/font_pressed_color = Color(1,0.83,0.53,1)
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover = SubResource("marked")
+theme_override_styles/hover_pressed = SubResource("marked")
+theme_override_styles/pressed = SubResource("marked")
+
+[node name="vitriol" type="Button" parent="Stock"]
+custom_minimum_size = Vector2(78,52)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "2"
+expand_icon = true
+alignment = 2
+theme_override_constants/icon_max_width = 32
+theme_override_constants/h_separation = 10
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.93,0.86,0.74,1)
+theme_override_colors/font_pressed_color = Color(1,0.83,0.53,1)
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover = SubResource("marked")
+theme_override_styles/hover_pressed = SubResource("marked")
+theme_override_styles/pressed = SubResource("marked")
+
+[node name="glacies" type="Button" parent="Stock"]
+custom_minimum_size = Vector2(78,52)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "2"
+expand_icon = true
+alignment = 2
+theme_override_constants/icon_max_width = 32
+theme_override_constants/h_separation = 10
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.93,0.86,0.74,1)
+theme_override_colors/font_pressed_color = Color(1,0.83,0.53,1)
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover = SubResource("marked")
+theme_override_styles/hover_pressed = SubResource("marked")
+theme_override_styles/pressed = SubResource("marked")
+
+[node name="Discovery" type="Label" parent="."]
+visible = false
+offset_left = 365.0
+offset_top = 24.0
+offset_right = 924.0
+offset_bottom = 60.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.63,0.97,0.81,1)
+theme_override_colors/font_shadow_color = Color(0.078,0.048,0.08,1)
+theme_override_font_sizes/font_size = 19
+mouse_filter = 2

@@ -3,7 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://bpgdht3yu0mre" path="res://scenes/ui/result_menu.tscn" id="1_7h61r"]
 [ext_resource type="PackedScene" uid="uid://c0h50b81iqbi5" path="res://scenes/ui/pause_menu.tscn" id="2_0sr1o"]
 
+[ext_resource type="Script" path="res://scripts/game/game.gd" id="3_game"]
+
+[ext_resource type="PackedScene" path="res://scenes/game/lab.tscn" id="lab"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="Resource" path="res://resources/reagents/ignis.tres" id="ignis"]
+[ext_resource type="Resource" path="res://resources/reagents/vitriol.tres" id="vitriol"]
+[ext_resource type="Resource" path="res://resources/reagents/glacies.tres" id="glacies"]
+[ext_resource type="Script" path="res://scripts/game/effects.gd" id="effects"]
+[ext_resource type="Script" path="res://scripts/game/follow_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://scenes/game/sling.tscn" id="sling"]
+[sub_resource type="RectangleShape2D" id="ground"]
+size = Vector2(1280,100)
+
 [node name="Game" type="Control" unique_id=1488456762]
+script = ExtResource("3_game")
+reagents = [ExtResource("ignis"), ExtResource("vitriol"), ExtResource("glacies")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,8 +26,28 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="FollowCamera" type="Camera2D" parent="."]
+position = Vector2(640,360)
+script = ExtResource("camera")
+[node name="Lab" parent="." instance=ExtResource("lab")]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+collision_layer = 3
+position = Vector2(640,670)
+[node name="Collision" type="CollisionShape2D" parent="World/Floor"]
+shape = SubResource("ground")
+
+[node name="Sling" parent="World" instance=ExtResource("sling")]
+position = Vector2(208,553)
+
+[node name="Effects" type="Node2D" parent="."]
+script = ExtResource("effects")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
 [node name="ResultMenu" parent="." unique_id=1279436316 instance=ExtResource("1_7h61r")]
-visible = false
+
 
 [node name="PauseMenu" parent="." unique_id=126937101 instance=ExtResource("2_0sr1o")]
-visible = false

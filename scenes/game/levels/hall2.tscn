@@ -1,0 +1,199 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/marker.tscn" id="marker"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/domino.tscn" id="wood"]
+[ext_resource type="Script" path="res://scripts/game/hall.gd" id="hall"]
+
+[ext_resource type="PackedScene" path="res://scenes/game/block.tscn" id="block"]
+[ext_resource type="Resource" path="res://resources/materials/wood.tres" id="mat_wood"]
+[ext_resource type="Resource" path="res://resources/materials/metal.tres" id="mat_metal"]
+[ext_resource type="Resource" path="res://resources/materials/stone.tres" id="mat_stone"]
+[ext_resource type="Resource" path="res://resources/materials/alloy.tres" id="mat_alloy"]
+[ext_resource type="Resource" path="res://resources/materials/weight.tres" id="mat_weight"]
+[ext_resource type="Resource" path="res://resources/materials/glass.tres" id="mat_glass"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/stone.tscn" id="stone"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/metal.tscn" id="metal"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/alloy.tscn" id="alloy"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/weight.tscn" id="weight"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/glass.tscn" id="glass"]
+
+[sub_resource type="RectangleShape2D" id="size42x140"]
+size = Vector2(42,140)
+
+[sub_resource type="RectangleShape2D" id="size32x158"]
+size = Vector2(32,158)
+
+[sub_resource type="RectangleShape2D" id="size618x28"]
+size = Vector2(618,28)
+
+[sub_resource type="RectangleShape2D" id="size30x140"]
+size = Vector2(30,140)
+
+[sub_resource type="RectangleShape2D" id="size672x28"]
+size = Vector2(672,28)
+
+[sub_resource type="RectangleShape2D" id="size114x84"]
+size = Vector2(114,84)
+
+[sub_resource type="RectangleShape2D" id="size48x110"]
+size = Vector2(48,110)
+
+[sub_resource type="RectangleShape2D" id="size48x112"]
+size = Vector2(48,112)
+
+[node name="Hall2" type="Node2D"]
+script = ExtResource("hall")
+title = "The Foundry"
+inventory = Array[int]([1,2,1])
+light = Color(0.98,0.45,0.18,1)
+
+[node name="Shield" parent="." instance=ExtResource("block")]
+position = Vector2(355,550)
+profile = ExtResource("mat_wood")
+
+[node name="Collision" type="CollisionShape2D" parent="Shield"]
+shape = SubResource("size42x140")
+
+[node name="Art" parent="Shield" instance=ExtResource("wood")]
+offset_left = -21
+offset_top = -70
+offset_right = 21
+offset_bottom = 70
+
+[node name="Metal2" parent="." instance=ExtResource("block")]
+position = Vector2(495,541)
+profile = ExtResource("mat_metal")
+
+[node name="Collision" type="CollisionShape2D" parent="Metal2"]
+shape = SubResource("size32x158")
+
+[node name="Art" parent="Metal2" instance=ExtResource("metal")]
+offset_left = -16
+offset_top = -79
+offset_right = 16
+offset_bottom = 79
+
+[node name="Metal3" parent="." instance=ExtResource("block")]
+position = Vector2(1064,541)
+profile = ExtResource("mat_metal")
+
+[node name="Collision" type="CollisionShape2D" parent="Metal3"]
+shape = SubResource("size32x158")
+
+[node name="Art" parent="Metal3" instance=ExtResource("metal")]
+offset_left = -16
+offset_top = -79
+offset_right = 16
+offset_bottom = 79
+
+[node name="Stone4" parent="." instance=ExtResource("block")]
+position = Vector2(782,448)
+profile = ExtResource("mat_stone")
+
+[node name="Collision" type="CollisionShape2D" parent="Stone4"]
+shape = SubResource("size618x28")
+
+[node name="Art" parent="Stone4" instance=ExtResource("stone")]
+offset_left = -309
+offset_top = -14
+offset_right = 309
+offset_bottom = 14
+
+[node name="Alloy5" parent="." instance=ExtResource("block")]
+position = Vector2(585,364)
+profile = ExtResource("mat_alloy")
+
+[node name="Collision" type="CollisionShape2D" parent="Alloy5"]
+shape = SubResource("size30x140")
+
+[node name="Art" parent="Alloy5" instance=ExtResource("alloy")]
+offset_left = -15
+offset_top = -70
+offset_right = 15
+offset_bottom = 70
+
+[node name="Alloy6" parent="." instance=ExtResource("block")]
+position = Vector2(992,364)
+profile = ExtResource("mat_alloy")
+
+[node name="Collision" type="CollisionShape2D" parent="Alloy6"]
+shape = SubResource("size30x140")
+
+[node name="Art" parent="Alloy6" instance=ExtResource("alloy")]
+offset_left = -15
+offset_top = -70
+offset_right = 15
+offset_bottom = 70
+
+[node name="Stone7" parent="." instance=ExtResource("block")]
+position = Vector2(750,280)
+profile = ExtResource("mat_stone")
+
+[node name="Collision" type="CollisionShape2D" parent="Stone7"]
+shape = SubResource("size672x28")
+
+[node name="Art" parent="Stone7" instance=ExtResource("stone")]
+offset_left = -336
+offset_top = -14
+offset_right = 336
+offset_bottom = 14
+
+[node name="Weight8" parent="." instance=ExtResource("block")]
+position = Vector2(508,224)
+profile = ExtResource("mat_weight")
+
+[node name="Collision" type="CollisionShape2D" parent="Weight8"]
+shape = SubResource("size114x84")
+
+[node name="Art" parent="Weight8" instance=ExtResource("weight")]
+offset_left = -57
+offset_top = -42
+offset_right = 57
+offset_bottom = 42
+
+[node name="Glass9" parent="." instance=ExtResource("block")]
+position = Vector2(725,379)
+profile = ExtResource("mat_glass")
+
+[node name="Collision" type="CollisionShape2D" parent="Glass9"]
+shape = SubResource("size48x110")
+
+[node name="Art" parent="Glass9" instance=ExtResource("glass")]
+offset_left = -24
+offset_top = -55
+offset_right = 24
+offset_bottom = 55
+
+[node name="Marker" parent="Glass9" instance=ExtResource("marker")]
+position = Vector2(0,-71)
+
+[node name="Glass10" parent="." instance=ExtResource("block")]
+position = Vector2(939,379)
+profile = ExtResource("mat_glass")
+
+[node name="Collision" type="CollisionShape2D" parent="Glass10"]
+shape = SubResource("size48x110")
+
+[node name="Art" parent="Glass10" instance=ExtResource("glass")]
+offset_left = -24
+offset_top = -55
+offset_right = 24
+offset_bottom = 55
+
+[node name="Marker" parent="Glass10" instance=ExtResource("marker")]
+position = Vector2(0,-71)
+
+[node name="Glass11" parent="." instance=ExtResource("block")]
+position = Vector2(876,564)
+profile = ExtResource("mat_glass")
+
+[node name="Collision" type="CollisionShape2D" parent="Glass11"]
+shape = SubResource("size48x112")
+
+[node name="Art" parent="Glass11" instance=ExtResource("glass")]
+offset_left = -24
+offset_top = -56
+offset_right = 24
+offset_bottom = 56
+
+[node name="Marker" parent="Glass11" instance=ExtResource("marker")]
+position = Vector2(0,-72)

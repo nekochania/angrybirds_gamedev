@@ -1,0 +1,73 @@
+[gd_resource type="Theme" format=3 uid="uid://b0crsxhqp6t5i"]
+
+[ext_resource type="Texture2D" uid="uid://b47kkfasqcrcr" path="res://assets/sprites/ui/dark_dwellers/button.png" id="buttons"]
+[ext_resource type="Texture2D" uid="uid://c3pqoxa1vb5wc" path="res://assets/sprites/ui/dark_dwellers/tab.png" id="tabs"]
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("buttons")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(192, 0, 96, 24)
+modulate_color = Color(0.83, 0.96, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("buttons")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(288, 0, 96, 24)
+modulate_color = Color(0.96, 0.93, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("buttons")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(0, 0, 96, 24)
+modulate_color = Color(0.68, 0.74, 0.83, 1)
+
+[sub_resource type="StyleBoxTexture" id="active"]
+texture = ExtResource("tabs")
+texture_margin_left = 15.0
+texture_margin_top = 8.0
+texture_margin_right = 15.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(96, 0, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="idle"]
+texture = ExtResource("tabs")
+texture_margin_left = 15.0
+texture_margin_top = 8.0
+texture_margin_right = 15.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(288, 0, 96, 32)
+modulate_color = Color(0.66, 0.62, 0.75, 1)
+
+[sub_resource type="StyleBoxTexture" id="down"]
+texture = ExtResource("tabs")
+texture_margin_left = 15.0
+texture_margin_top = 8.0
+texture_margin_right = 15.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(192, 0, 96, 32)
+modulate_color = Color(0.9, 0.83, 1, 1)
+
+[resource]
+Button/colors/font_color = Color(0.94, 0.83, 0.68, 1)
+Button/styles/focus = SubResource("hover")
+Button/styles/hover = SubResource("hover")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+Label/colors/font_color = Color(1, 0.88, 0.69, 1)
+MainMenuButton/base_type = &"Button"
+MainMenuButton/colors/font_focus_color = Color(0.5, 0.96, 0.76, 1)
+MainMenuButton/colors/font_hover_color = Color(0.5, 0.96, 0.76, 1)
+MainMenuButton/font_sizes/font_size = 28
+MainMenuButton/styles/focus = SubResource("active")
+MainMenuButton/styles/hover = SubResource("active")
+MainMenuButton/styles/normal = SubResource("idle")
+MainMenuButton/styles/pressed = SubResource("down")

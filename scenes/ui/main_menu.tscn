@@ -2,9 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bldh81l6rw1tk" path="res://scripts/ui/main_menu.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bwiwqbk55tr3m" path="res://scenes/ui/settings_menu.tscn" id="2_fe2o3"]
+[ext_resource type="PackedScene" path="res://scenes/game/lab.tscn" id="lab"]
+[ext_resource type="FontFile" uid="uid://b81cfioa21oum" path="res://assets/fonts/Jersey10-Regular.ttf" id="logo"]
+[ext_resource type="Theme" uid="uid://b0crsxhqp6t5i" path="res://resources/menu.tres" id="theme"]
+[ext_resource type="Texture2D" uid="uid://dywfaaqfakyrj" path="res://assets/sprites/targets/tank-2.png" id="tube"]
 
-[sub_resource type="Resource" id="Resource_1g8jr"]
-metadata/__load_path__ = "res://scenes/game/game.tscn"
+[sub_resource type="Gradient" id="gradient"]
+colors = PackedColorArray(0.055, 0.038, 0.081, 0.97, 0.058, 0.042, 0.08, 0)
+
+[sub_resource type="GradientTexture2D" id="veil"]
+gradient = SubResource("gradient")
+width = 512
+height = 8
 
 [node name="MainMenu" type="Control" unique_id=285378714]
 layout_mode = 3
@@ -13,8 +22,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("theme")
 script = ExtResource("1")
-game_scene = SubResource("Resource_1g8jr")
 
 [node name="Background" type="ColorRect" parent="." unique_id=378267198]
 layout_mode = 1
@@ -26,42 +35,72 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.141176, 0.101961, 0.133333, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=901785632]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Lab" parent="." unique_id=140225781 instance=ExtResource("lab")]
+
+[node name="Tube" type="Sprite2D" parent="." unique_id=2095312689]
+position = Vector2(1060, 378)
+scale = Vector2(4, 4)
+texture = ExtResource("tube")
+
+[node name="Veil" type="TextureRect" parent="." unique_id=728340961]
+layout_mode = 0
+offset_right = 940.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("veil")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1355326661]
+layout_mode = 0
+offset_left = 112.0
+offset_right = 594.0
+offset_bottom = 720.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1718250676]
-custom_minimum_size = Vector2(320, 0)
+custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1089515168]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "GAME TITLE"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.99, 0.83, 0.53, 1)
+theme_override_colors/font_shadow_color = Color(0.38, 0.17, 0.18, 1)
+theme_override_constants/line_spacing = -24
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("logo")
+theme_override_font_sizes/font_size = 116
+text = "CHAIN
+REACTION"
 
-[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=58356750]
-custom_minimum_size = Vector2(320, 56)
+[node name="Space" type="Control" parent="CenterContainer/VBoxContainer" unique_id=874920683]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1166707565]
+custom_minimum_size = Vector2(302, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MainMenuButton"
 text = "Play"
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2126249671]
-custom_minimum_size = Vector2(320, 56)
+[node name="JournalButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=264094271]
+custom_minimum_size = Vector2(302, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 0
+theme_type_variation = &"MainMenuButton"
+text = "Experiment Log"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1768184032]
+custom_minimum_size = Vector2(302, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MainMenuButton"
 text = "Settings"
 
-[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1677516114]
-custom_minimum_size = Vector2(320, 56)
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1350345598]
+custom_minimum_size = Vector2(302, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 0
+theme_type_variation = &"MainMenuButton"
 text = "Exit"
 
-[node name="SettingsMenu" parent="." unique_id=1387755079 instance=ExtResource("2_fe2o3")]
-visible = false
+[node name="SettingsMenu" parent="." unique_id=2147169376 instance=ExtResource("2_fe2o3")]

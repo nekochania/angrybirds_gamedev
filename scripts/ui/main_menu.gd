@@ -1,23 +1,9 @@
-extends Node2D
-
-@onready var buttons = $CanvasLayer/TestUI/CenterContainer/VBoxContainer
-
+extends Control
 
 func _ready() -> void:
-	buttons.get_node("WinButton").pressed.connect(_on_win)
-	buttons.get_node("LoseButton").pressed.connect(_on_lose)
-	buttons.get_node("MenuButton").pressed.connect(_on_menu)
-
-func _on_settings_pressed() -> void:
-	$SettingsMenu.open()
-
-func _on_win() -> void:
-	GameManager.finish_game(true)
-
-
-func _on_lose() -> void:
-	GameManager.finish_game(false)
-
-
-func _on_menu() -> void:
-	GameManager.return_to_menu()
+	var box = $CenterContainer/VBoxContainer
+	box.get_node("PlayButton").pressed.connect(GameManager.play_level.bind(0))
+	box.get_node("SettingsButton").pressed.connect($SettingsMenu.open)
+	box.get_node("JournalButton").pressed.connect(Journal.open)
+	box.get_node("ExitButton").pressed.connect(get_tree().quit)
+	box.get_node("PlayButton").grab_focus()

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/game/block_art.gd" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/damage.tscn" id="damage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lab/machines.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/targets/astral_core.png" id="detail"]
+[sub_resource type="AtlasTexture" id="tile"]
+atlas = ExtResource("base")
+region = Rect2(7,8,96,96)
+filter_clip = true
+
+[node name="Art" type="Control"]
+script = ExtResource("art")
+mouse_filter = 2
+offset_right = 48.0
+offset_bottom = 112.0
+
+[node name="Texture" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("tile")
+modulate = Color(1.05,1,1.2,1)
+
+[node name="Crystal" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("detail")
+offset_left = 25.0
+offset_top = 27.0
+offset_right = -25.0
+offset_bottom = -27.0
+
+[node name="Damage" parent="." instance=ExtResource("damage")]

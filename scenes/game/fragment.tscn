@@ -1,0 +1,50 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/pillar_rubble.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/targets/astral_core.png" id="crystal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/industrial/tiles_18x18.png" id="metal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_crate.png" id="wood"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(8,6)
+[sub_resource type="PhysicsMaterial" id="bounce"]
+bounce = 0.28
+friction = 0.92
+
+[node name="Fragment" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 2
+physics_material_override = SubResource("bounce")
+gravity_scale = 1.2
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Rock" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.4,0.4)
+texture = ExtResource("stone")
+
+[node name="Shard" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.35,0.35)
+texture = ExtResource("crystal")
+
+[node name="Scrap" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.6,0.6)
+texture = ExtResource("metal")
+region_enabled = true
+region_rect = Rect2(54,90,18,18)
+
+[node name="Splinter" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.65,0.65)
+texture = ExtResource("wood")
+region_enabled = true
+region_rect = Rect2(24,6,24,18)
+
+[node name="Expiry" type="Timer" parent="."]
+one_shot = true
+wait_time = 1.25
+autostart = true
+[connection signal="timeout" from="Expiry" to="." method="queue_free"]

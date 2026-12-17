@@ -1,0 +1,278 @@
+{
+  "pack": "Free 2D Boss FX + 20 Retro WAV SFX + 5 Godot Shaders & Lite Addon (v2.2 CC0)",
+  "created_with": "Indie 2D Studio Suite v2.2 / v2.3",
+  "license": "CC0 1.0 Public Domain \u2014 Commercial & Personal Use Allowed (Zero Attribution Required)",
+  "free_web_demos": "https://edwardlorian.itch.io",
+  "full_pro_3in1_suite": "https://lorialck.gumroad.com/l/indie-2d-fx-bundle",
+  "sheets": [
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_plasma_railgun_64x64_14f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 14,
+      "fps_recommended": 14,
+      "label": "Plasma Railgun Beam"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_heavenly_smite_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Heavenly Smite Pillar"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_chain_lightning_64x64_12f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 12,
+      "fps_recommended": 14,
+      "label": "Thunder Strike"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_electric_burst_64x64_12f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 12,
+      "fps_recommended": 14,
+      "label": "Radial Shock Arc"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_sakura_blade_dance_64x64_14f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 14,
+      "fps_recommended": 14,
+      "label": "Sakura Blade Dance"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_cyber_mint_dash_slash_64x64_12f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 12,
+      "fps_recommended": 14,
+      "label": "Cyber Mint Speed Slash"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_shield_parry_64x64_12f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 12,
+      "fps_recommended": 14,
+      "label": "Shield Parry Flash"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_heavy_crit_hit_64x64_10f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 10,
+      "fps_recommended": 14,
+      "label": "Heavy Crit Hit-Spark"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_plasma_implosion_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Plasma Implosion"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_boss_dark_nova_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Boss Dark Nova"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_ground_stomp_quake_64x64_14f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 14,
+      "fps_recommended": 14,
+      "label": "Ground Stomp Quake"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_quad_magic_seal_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "4-Way Magic Seal"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_phoenix_wing_orbit_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Phoenix Wing Orbit"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_twin_comet_seal_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Quad Orbiting Comets"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_holy_heal_aura_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Emerald Heal Loop"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_poison_acid_splash_64x64_14f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 14,
+      "fps_recommended": 14,
+      "label": "Poison Acid Splash"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_poison_swamp_ooze_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Swamp Ooze Splash"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_sonic_boom_cone_64x64_12f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 12,
+      "fps_recommended": 14,
+      "label": "Sonic Shockwave Cone"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_dash_dust_puff_48x48_10f.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frame_count": 10,
+      "fps_recommended": 14,
+      "label": "Dash Dust Puff"
+    },
+    {
+      "file": "01_PixelBurst_VFX_Sheets/pb_angelic_level_up_64x64_16f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 16,
+      "fps_recommended": 14,
+      "label": "Angelic Wing Buff"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_chronovex_death_96x96_32f.png",
+      "frame_width": 96,
+      "frame_height": 96,
+      "frame_count": 32,
+      "fps_recommended": 15,
+      "label": "voronoi"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_pillar_crumble_64x64_22f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 22,
+      "fps_recommended": 15,
+      "label": "crumble"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_sentinel_pixelpop_64x64_20f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 20,
+      "fps_recommended": 15,
+      "label": "pixelpop"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_stalker_melt_64x64_20f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 20,
+      "fps_recommended": 15,
+      "label": "melt"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_prism_pixelpop_64x64_20f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 20,
+      "fps_recommended": 15,
+      "label": "pixelpop"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_prism_melt_64x64_20f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 20,
+      "fps_recommended": 15,
+      "label": "melt"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_totem_melt_64x64_20f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 20,
+      "fps_recommended": 15,
+      "label": "melt"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_urn_smash_64x64_18f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 18,
+      "fps_recommended": 15,
+      "label": "voronoi"
+    },
+    {
+      "file": "02_ShatterKnit_Destruction_Sheets/sk_crystal_shatter_64x64_18f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 18,
+      "fps_recommended": 15,
+      "label": "voronoi"
+    },
+    {
+      "file": "03_Bonus_Boss_Hero_Sprites/chronovex_3phase_boss_64x64_9f.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frame_count": 9,
+      "fps_recommended": 6,
+      "label": "Chronovex 3-Phase Boss (Idle + Cast)"
+    }
+  ],
+  "wav_sfx": [
+    "04_Retro_16Bit_WAV_SFX/01_pb_boss_dark_nova.wav",
+    "04_Retro_16Bit_WAV_SFX/02_pb_heavy_crit_hit.wav",
+    "04_Retro_16Bit_WAV_SFX/03_pb_sakura_blade_slash.wav",
+    "04_Retro_16Bit_WAV_SFX/04_pb_chain_lightning.wav",
+    "04_Retro_16Bit_WAV_SFX/05_pb_plasma_railgun_beam.wav",
+    "04_Retro_16Bit_WAV_SFX/06_pb_holy_heal_aura.wav",
+    "04_Retro_16Bit_WAV_SFX/07_pb_poison_acid_splash.wav",
+    "04_Retro_16Bit_WAV_SFX/08_pb_frost_crystal_burst.wav",
+    "04_Retro_16Bit_WAV_SFX/09_pb_shield_parry_clang.wav",
+    "04_Retro_16Bit_WAV_SFX/10_pb_dash_sonic_whoosh.wav",
+    "04_Retro_16Bit_WAV_SFX/11_pb_quad_magic_seal.wav",
+    "04_Retro_16Bit_WAV_SFX/12_sk_katana_triple_cut.wav",
+    "04_Retro_16Bit_WAV_SFX/13_sk_crystal_shatter_low.wav",
+    "04_Retro_16Bit_WAV_SFX/14_sk_crystal_shatter_mid.wav",
+    "04_Retro_16Bit_WAV_SFX/15_sk_crystal_shatter_high.wav",
+    "04_Retro_16Bit_WAV_SFX/16_sk_boss_explode_boom.wav",
+    "04_Retro_16Bit_WAV_SFX/17_sk_pillar_crumble.wav",
+    "04_Retro_16Bit_WAV_SFX/18_sk_acid_melt_sizzle.wav",
+    "04_Retro_16Bit_WAV_SFX/19_sk_ember_vaporize.wav",
+    "04_Retro_16Bit_WAV_SFX/20_sk_retro_pixel_pop.wav"
+  ],
+  "godot4_shaders": [
+    "05_Godot4_Indie2DFX_Lite_And_5_Shaders/5_standalone_shaders/01_pixel_outline_hitflash.gdshader",
+    "05_Godot4_Indie2DFX_Lite_And_5_Shaders/5_standalone_shaders/02_fire_dissolve_bayer.gdshader",
+    "05_Godot4_Indie2DFX_Lite_And_5_Shaders/5_standalone_shaders/03_balatro_holo_foil.gdshader",
+    "05_Godot4_Indie2DFX_Lite_And_5_Shaders/5_standalone_shaders/04_ice_freeze_petrify.gdshader",
+    "05_Godot4_Indie2DFX_Lite_And_5_Shaders/5_standalone_shaders/05_chromatic_glitch_shock.gdshader"
+  ]
+}

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/game/block_material.gd" id="material"]
+
+[resource]
+script = ExtResource("material")
+substance = 1
+durability = 170.0
+mass = 1.5
+debris_color = Color(0.67058824, 0.8, 0.38039216, 1)
+freeze_radius = 124.0

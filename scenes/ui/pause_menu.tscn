@@ -3,21 +3,17 @@
 [ext_resource type="Script" uid="uid://d30fsrqqi6x7k" path="res://scripts/ui/pause_menu.gd" id="1_6tw0m"]
 [ext_resource type="PackedScene" uid="uid://bwiwqbk55tr3m" path="res://scenes/ui/settings_menu.tscn" id="2_0lmf7"]
 
+[ext_resource type="Theme" path="res://resources/menu.tres" id="theme"]
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=126937101]
 process_mode = 3
 layer = 10
 script = ExtResource("1_6tw0m")
 
-[node name="Overlay" type="Control" parent="." unique_id=108189355]
+[node name="Overlay" type="ColorRect" parent="." unique_id=108189355]
+visible = false
+theme = ExtResource("theme")
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Background" type="ColorRect" parent="Overlay" unique_id=681137193]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -48,6 +44,11 @@ custom_minimum_size = Vector2(320, 56)
 layout_mode = 2
 text = "Resume"
 
+[node name="JournalButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Experiment Log   [J]"
+theme_override_font_sizes/font_size = 22
+
 [node name="SettingsButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=619424917]
 custom_minimum_size = Vector2(320, 56)
 layout_mode = 2
@@ -64,4 +65,3 @@ layout_mode = 2
 text = "Main Menu"
 
 [node name="SettingsMenu" parent="Overlay" unique_id=1387755079 instance=ExtResource("2_0lmf7")]
-visible = false

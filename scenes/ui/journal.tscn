@@ -1,0 +1,410 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/journal.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/fonts/Jersey10-Regular.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/journal_book.png" id="open"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dark_dwellers/panel.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dark_dwellers/close.png" id="close"]
+
+[sub_resource type="AtlasTexture" id="open0"]
+atlas = ExtResource("open")
+region = Rect2(0,0,190,160)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="open1"]
+atlas = ExtResource("open")
+region = Rect2(190,0,190,160)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="open2"]
+atlas = ExtResource("open")
+region = Rect2(380,0,190,160)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="open3"]
+atlas = ExtResource("open")
+region = Rect2(570,0,190,160)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="open4"]
+atlas = ExtResource("open")
+region = Rect2(760,0,190,160)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="open5"]
+atlas = ExtResource("open")
+region = Rect2(950,0,190,160)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="open6"]
+atlas = ExtResource("open")
+region = Rect2(1140,0,190,160)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"name": &"open", "speed": 13.0, "loop": false, "frames": [
+{"duration": 1.0, "texture": SubResource("open0")},
+{"duration": 1.0, "texture": SubResource("open1")},
+{"duration": 1.0, "texture": SubResource("open2")},
+{"duration": 1.0, "texture": SubResource("open3")},
+{"duration": 1.0, "texture": SubResource("open4")},
+{"duration": 1.0, "texture": SubResource("open5")},
+{"duration": 1.0, "texture": SubResource("open6")}
+]}]
+[sub_resource type="StyleBoxTexture" id="paper"]
+texture = ExtResource("panel")
+region_rect = Rect2(0,0,96,96)
+texture_margin_left = 17
+texture_margin_right = 17
+texture_margin_top = 17
+texture_margin_bottom = 17
+modulate_color = Color(0.55,0.52,0.57,1)
+[sub_resource type="AtlasTexture" id="normal"]
+atlas = ExtResource("close")
+region = Rect2(0,0,32,32)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="hover"]
+atlas = ExtResource("close")
+region = Rect2(32,0,32,32)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="pressed"]
+atlas = ExtResource("close")
+region = Rect2(64,0,32,32)
+filter_clip = true
+[sub_resource type="LabelSettings" id="category"]
+font_size = 22
+font_color = Color(0.95,0.84,0.65,1)
+
+[sub_resource type="LabelSettings" id="result"]
+font_size = 18
+font_color = Color(0.81,0.83,0.83,1)
+
+[sub_resource type="LabelSettings" id="pair"]
+font_size = 17
+font_color = Color(0.68,0.62,0.66,1)
+
+[sub_resource type="LabelSettings" id="combo"]
+font_size = 21
+font_color = Color(0.95,0.84,0.65,1)
+
+[node name="Journal" type="CanvasLayer"]
+layer = 40
+visible = false
+process_mode = 3
+script = ExtResource("1")
+[node name="Shade" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03,0.02,0.05,0.85)
+
+[node name="Page" type="Panel" parent="."]
+offset_left = 60.0
+offset_top = 65.0
+offset_right = 1220.0
+offset_bottom = 655.0
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Book" type="AnimatedSprite2D" parent="Page"]
+position = Vector2(90,60)
+scale = Vector2(0.55,0.55)
+sprite_frames = SubResource("frames")
+animation = &"open"
+
+[node name="Heading" type="Label" parent="Page"]
+offset_left = 155.0
+offset_top = 22.0
+offset_right = 692.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(0.95,0.84,0.65,1)
+theme_override_font_sizes/font_size = 62
+text = "Experiment Log"
+theme_override_fonts/font = ExtResource("font")
+[node name="Progress" type="Label" parent="Page"]
+offset_left = 810.0
+offset_top = 45.0
+offset_right = 1110.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0.95,0.84,0.65,1)
+theme_override_font_sizes/font_size = 23
+text = "0 / 15 reactions"
+
+[node name="Rule" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 99.0
+offset_right = 1092.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0.73,0.69,0.76,1)
+theme_override_font_sizes/font_size = 20
+text = "Pull a flask back and release. Break every marked target. Use 1 / 2 / 3 to switch flasks."
+
+[node name="Material" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 169.0
+offset_right = 192.0
+offset_bottom = 200.0
+label_settings = SubResource("category")
+text = "Material"
+
+[node name="Combos" type="Label" parent="Page"]
+offset_left = 834.0
+offset_top = 169.0
+offset_right = 1132.0
+offset_bottom = 200.0
+label_settings = SubResource("category")
+text = "Chain reactions"
+
+[node name="Ignis" type="Label" parent="Page"]
+offset_left = 203.0
+offset_top = 169.0
+offset_right = 398.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(1,0.48,0.28,1)
+theme_override_font_sizes/font_size = 23
+text = "Ignis"
+[node name="Vitriol" type="Label" parent="Page"]
+offset_left = 404.0
+offset_top = 169.0
+offset_right = 599.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(0.59,0.9,0.26,1)
+theme_override_font_sizes/font_size = 23
+text = "Vitriol"
+[node name="Glacies" type="Label" parent="Page"]
+offset_left = 605.0
+offset_top = 169.0
+offset_right = 800.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(0.38,0.78,1,1)
+theme_override_font_sizes/font_size = 23
+text = "Glacies"
+[node name="Wood" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 221.0
+offset_right = 212.0
+offset_bottom = 252.0
+label_settings = SubResource("category")
+text = "Wood"
+[node name="WoodIgnis" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 203.0
+offset_top = 225.0
+offset_right = 399.0
+offset_bottom = 252.0
+label_settings = SubResource("result")
+text = "?"
+[node name="WoodVitriol" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 404.0
+offset_top = 225.0
+offset_right = 600.0
+offset_bottom = 252.0
+label_settings = SubResource("result")
+text = "?"
+[node name="WoodGlacies" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 605.0
+offset_top = 225.0
+offset_right = 801.0
+offset_bottom = 252.0
+label_settings = SubResource("result")
+text = "?"
+[node name="Metal" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 278.0
+offset_right = 212.0
+offset_bottom = 309.0
+label_settings = SubResource("category")
+text = "Metal"
+[node name="MetalIgnis" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 203.0
+offset_top = 282.0
+offset_right = 399.0
+offset_bottom = 309.0
+label_settings = SubResource("result")
+text = "?"
+[node name="MetalVitriol" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 404.0
+offset_top = 282.0
+offset_right = 600.0
+offset_bottom = 309.0
+label_settings = SubResource("result")
+text = "?"
+[node name="MetalGlacies" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 605.0
+offset_top = 282.0
+offset_right = 801.0
+offset_bottom = 309.0
+label_settings = SubResource("result")
+text = "?"
+[node name="Stone" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 335.0
+offset_right = 212.0
+offset_bottom = 366.0
+label_settings = SubResource("category")
+text = "Stone"
+[node name="StoneIgnis" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 203.0
+offset_top = 339.0
+offset_right = 399.0
+offset_bottom = 366.0
+label_settings = SubResource("result")
+text = "?"
+[node name="StoneVitriol" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 404.0
+offset_top = 339.0
+offset_right = 600.0
+offset_bottom = 366.0
+label_settings = SubResource("result")
+text = "?"
+[node name="StoneGlacies" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 605.0
+offset_top = 339.0
+offset_right = 801.0
+offset_bottom = 366.0
+label_settings = SubResource("result")
+text = "?"
+[node name="Glass" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 392.0
+offset_right = 212.0
+offset_bottom = 423.0
+label_settings = SubResource("category")
+text = "Glass"
+[node name="GlassIgnis" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 203.0
+offset_top = 396.0
+offset_right = 399.0
+offset_bottom = 423.0
+label_settings = SubResource("result")
+text = "?"
+[node name="GlassVitriol" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 404.0
+offset_top = 396.0
+offset_right = 600.0
+offset_bottom = 423.0
+label_settings = SubResource("result")
+text = "?"
+[node name="GlassGlacies" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 605.0
+offset_top = 396.0
+offset_right = 801.0
+offset_bottom = 423.0
+label_settings = SubResource("result")
+text = "?"
+[node name="Biomass" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 449.0
+offset_right = 212.0
+offset_bottom = 480.0
+label_settings = SubResource("category")
+text = "Biomass"
+[node name="BiomassIgnis" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 203.0
+offset_top = 453.0
+offset_right = 399.0
+offset_bottom = 480.0
+label_settings = SubResource("result")
+text = "?"
+[node name="BiomassVitriol" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 404.0
+offset_top = 453.0
+offset_right = 600.0
+offset_bottom = 480.0
+label_settings = SubResource("result")
+text = "?"
+[node name="BiomassGlacies" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 605.0
+offset_top = 453.0
+offset_right = 801.0
+offset_bottom = 480.0
+label_settings = SubResource("result")
+text = "?"
+[node name="ThermalShockPair" type="Label" parent="Page"]
+offset_left = 834.0
+offset_top = 221.0
+offset_right = 1144.0
+offset_bottom = 247.0
+label_settings = SubResource("pair")
+text = "Frozen block  /  Ignis"
+[node name="ThermalShock" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 834.0
+offset_top = 242.0
+offset_right = 1144.0
+offset_bottom = 272.0
+label_settings = SubResource("combo")
+text = "?"
+[node name="RapidCoolingPair" type="Label" parent="Page"]
+offset_left = 834.0
+offset_top = 291.0
+offset_right = 1144.0
+offset_bottom = 317.0
+label_settings = SubResource("pair")
+text = "Hot metal  /  Glacies"
+[node name="RapidCooling" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 834.0
+offset_top = 312.0
+offset_right = 1144.0
+offset_bottom = 342.0
+label_settings = SubResource("combo")
+text = "?"
+[node name="CombustionPair" type="Label" parent="Page"]
+offset_left = 834.0
+offset_top = 361.0
+offset_right = 1144.0
+offset_bottom = 387.0
+label_settings = SubResource("pair")
+text = "Biomass  /  Vitriol + Ignis"
+[node name="Combustion" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 834.0
+offset_top = 382.0
+offset_right = 1144.0
+offset_bottom = 412.0
+label_settings = SubResource("combo")
+text = "?"
+[node name="CrystallizationPair" type="Label" parent="Page"]
+offset_left = 834.0
+offset_top = 431.0
+offset_right = 1144.0
+offset_bottom = 457.0
+label_settings = SubResource("pair")
+text = "Biomass  /  Vitriol + Glacies"
+[node name="Crystallization" type="Label" parent="Page"]
+unique_name_in_owner = true
+offset_left = 834.0
+offset_top = 452.0
+offset_right = 1144.0
+offset_bottom = 482.0
+label_settings = SubResource("combo")
+text = "?"
+[node name="Note" type="Label" parent="Page"]
+offset_left = 42.0
+offset_top = 525.0
+offset_right = 932.0
+offset_bottom = 552.0
+theme_override_colors/font_color = Color(0.95,0.84,0.65,1)
+theme_override_font_sizes/font_size = 18
+text = "Try a second flask on a frozen beam or a growing colony."
+[node name="Close" type="TextureButton" parent="Page"]
+offset_left = 1086.0
+offset_top = 516.0
+offset_right = 1130.0
+offset_bottom = 560.0
+texture_normal = SubResource("normal")
+texture_hover = SubResource("hover")
+texture_pressed = SubResource("pressed")
+ignore_texture_size = true
+stretch_mode = 0
+tooltip_text = "Close [J]"
+
+
+[connection signal="pressed" from="Page/Close" to="." method="close"]

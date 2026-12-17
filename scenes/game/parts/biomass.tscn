@@ -1,0 +1,77 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/game/block_art.gd" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/damage.tscn" id="damage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/industrial/tiles_18x18.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/biomass_64x64_8f.png" id="bounce"]
+
+[sub_resource type="AtlasTexture" id="bounce0"]
+atlas = ExtResource("bounce")
+region = Rect2(0,0,64,64)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="bounce1"]
+atlas = ExtResource("bounce")
+region = Rect2(64,0,64,64)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="bounce2"]
+atlas = ExtResource("bounce")
+region = Rect2(128,0,64,64)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="bounce3"]
+atlas = ExtResource("bounce")
+region = Rect2(192,0,64,64)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="bounce4"]
+atlas = ExtResource("bounce")
+region = Rect2(256,0,64,64)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="bounce5"]
+atlas = ExtResource("bounce")
+region = Rect2(320,0,64,64)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="bounce6"]
+atlas = ExtResource("bounce")
+region = Rect2(384,0,64,64)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="bounce7"]
+atlas = ExtResource("bounce")
+region = Rect2(448,0,64,64)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"name": &"bounce", "speed": 12.0, "loop": false, "frames": [
+{"duration": 1.0, "texture": SubResource("bounce0")},
+{"duration": 1.0, "texture": SubResource("bounce1")},
+{"duration": 1.0, "texture": SubResource("bounce2")},
+{"duration": 1.0, "texture": SubResource("bounce3")},
+{"duration": 1.0, "texture": SubResource("bounce4")},
+{"duration": 1.0, "texture": SubResource("bounce5")},
+{"duration": 1.0, "texture": SubResource("bounce6")},
+{"duration": 1.0, "texture": SubResource("bounce7")}
+]}]
+[sub_resource type="AtlasTexture" id="tile"]
+atlas = ExtResource("base")
+region = Rect2(252,0,18,54)
+filter_clip = true
+
+[node name="Art" type="Control"]
+script = ExtResource("art")
+mouse_filter = 2
+offset_right = 48.0
+offset_bottom = 112.0
+
+[node name="Texture" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("tile")
+modulate = Color(1.12,1.1,0.9,1)
+
+[node name="Colony" type="AnimatedSprite2D" parent="."]
+position = Vector2(15,18)
+scale = Vector2(0.65,0.65)
+sprite_frames = SubResource("frames")
+animation = &"bounce"
+frame = 4
+
+[node name="Damage" parent="." instance=ExtResource("damage")]

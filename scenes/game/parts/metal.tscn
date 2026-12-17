@@ -1,0 +1,38 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/game/block_art.gd" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/game/parts/damage.tscn" id="damage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/cover_pillar.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/cover_pillar_crk.png" id="detail"]
+[sub_resource type="AtlasTexture" id="tile"]
+atlas = ExtResource("base")
+region = Rect2(3,2,34,60)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="cracked"]
+atlas = ExtResource("detail")
+region = Rect2(3,2,34,60)
+filter_clip = true
+
+[node name="Art" type="Control"]
+script = ExtResource("art")
+mouse_filter = 2
+offset_right = 48.0
+offset_bottom = 112.0
+
+[node name="Texture" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("tile")
+modulate = Color(1.45,1.3,1.05,1)
+
+[node name="Cracked" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("cracked")
+visible = false
+modulate = Color(1.45,1.3,1.05,1)
+
+[node name="Damage" parent="." instance=ExtResource("damage")]

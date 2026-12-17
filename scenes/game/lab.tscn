@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/lab.gd" id="logic"]
+[ext_resource type="Shader" path="res://assets/shaders/lab.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/steampunk_tiles.png" id="pipes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/targets/tank-1.png" id="tank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lab/machines.png" id="machines"]
+[sub_resource type="ShaderMaterial" id="walls"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+[sub_resource type="AtlasTexture" id="tile"]
+atlas = ExtResource("pipes")
+region = Rect2(0,0,192,32)
+filter_clip = true
+
+[node name="Lab" type="Node2D"]
+script = ExtResource("logic")
+
+[node name="Walls" type="ColorRect" parent="."]
+material = SubResource("walls")
+offset_right = 1320.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Machinery" type="Sprite2D" parent="."]
+texture = ExtResource("machines")
+region_enabled = true
+region_rect = Rect2(14,273,90,135)
+position = Vector2(1184,484)
+scale = Vector2(2,2)
+modulate = Color(0.42,0.44,0.53,1)
+
+[node name="Lintel" type="TextureRect" parent="."]
+offset_top = 86.0
+offset_right = 1320.0
+offset_bottom = 118.0
+mouse_filter = 2
+modulate = Color(0.5,0.39,0.36,1)
+texture = SubResource("tile")
+stretch_mode = 1
+
+[node name="Conduit" type="TextureRect" parent="."]
+offset_top = 481.0
+offset_right = 1320.0
+offset_bottom = 513.0
+mouse_filter = 2
+modulate = Color(0.29,0.25,0.32,1)
+texture = SubResource("tile")
+stretch_mode = 1
+
+[node name="Floor" type="TextureRect" parent="."]
+offset_top = 620.0
+offset_right = 1320.0
+offset_bottom = 652.0
+mouse_filter = 2
+modulate = Color(0.93,0.79,0.65,1)
+texture = SubResource("tile")
+stretch_mode = 1
+
+[node name="Incubator" type="Sprite2D" parent="."]
+texture = ExtResource("tank")
+position = Vector2(59,498)
+scale = Vector2(2,2)
+modulate = Color(0.32,0.4,0.41,1)
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+position = Vector2(640,435)
+amount = 104
+lifetime = 8.0
+preprocess = 7.0
+emission_shape = 3
+emission_rect_extents = Vector2(640,180)
+direction = Vector2(0,-1)
+spread = 30.0
+gravity = Vector2(0,0)
+initial_velocity_min = 8.0
+initial_velocity_max = 31.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color = Color(1,0.77,0.39,0.48)

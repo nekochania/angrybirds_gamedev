@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indie 2D Studio Suite v2.3 - Exclusive 25% Off Upgrade (STARTER25)</title>
+<style>
+  :root { --bg:#0a0e1c; --card:#111933; --border:#2b3d68; --cyan:#38bdf8; --gold:#facc15; --green:#34d399; --text:#f1f5f9; --muted:#94a3b8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+  .hero { background: linear-gradient(135deg, #101c3a, #19133a); border: 2px solid var(--cyan); border-radius: 18px; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .hero h1 { margin: 0 0 8px; font-size: 28px; color: #fff; }
+  .hero p { margin: 0; color: #cbd5e1; max-width: 660px; }
+  .coupon { background: #1c1917; border: 2px dashed var(--gold); border-radius: 14px; padding: 14px 20px; text-align: center; min-width: 240px; }
+  .coupon small { display: block; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .coupon code { display: block; font-size: 28px; font-weight: 800; color: var(--gold); margin: 4px 0 8px; letter-spacing: .08em; }
+  .copy-btn { background: var(--gold); color: #0b1020; border: none; border-radius: 8px; padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  .copy-btn:hover { filter: brightness(1.08); }
+  .catalog { margin: 24px 0; border-radius: 14px; overflow: hidden; border: 2px solid var(--border); background: #070b16; }
+  .catalog img { width: 100%; display: block; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 24px 0; }
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card.featured { border-color: var(--gold); background: linear-gradient(180deg, #19173b, #111933); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: rgba(250,204,21,.16); color: var(--gold); margin-bottom: 10px; }
+  .card h2 { margin: 0 0 6px; font-size: 22px; }
+  .price { font-size: 32px; font-weight: 800; color: var(--green); margin: 10px 0 14px; }
+  .price s { color: var(--muted); font-size: 19px; font-weight: 500; margin-right: 8px; }
+  ul { padding-left: 20px; margin: 0 0 20px; color: #dbeafe; }
+  li { margin-bottom: 6px; font-size: 15px; }
+  .cta { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 16px; padding: 14px 18px; border-radius: 12px; transition: transform .12s ease; }
+  .cta.gold { background: var(--gold); color: #0a0e1c; }
+  .cta.cyan { background: var(--cyan); color: #081222; }
+  .cta.ghost { background: transparent; border: 2px solid var(--border); color: var(--text); }
+  .cta:hover { transform: translateY(-2px); }
+  .foot { text-align: center; color: var(--muted); font-size: 14px; margin-top: 28px; }
+  .foot a { color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Thanks for trying the Free 2D Boss FX Starter Pack!</h1>
+      <p>Ready for full multi-biome palettes (Fire, Frost, Void, Holy), 30 pure-math Godot 4 shaders, 60 shatter strips, 96 pitch-varied 16-bit WAVs, and all 3 offline generator studios? Here is an exclusive <strong>25% OFF</strong> thank-you discount.</p>
+    </div>
+    <div class="coupon">
+      <small>Exclusive Free-User Code</small>
+      <code id="codeVal">STARTER25</code>
+      <button class="copy-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('STARTER25');this.textContent='Copied STARTER25!';">Copy 25% Off Code</button>
+    </div>
+  </div>
+
+  <div class="catalog">
+    <img src="00_PRO_CATALOG_350_ASSETS_PREVIEW.png" alt="Indie 2D Studio Suite v2.3 Pro Catalog Preview" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="cards">
+    <div class="card featured">
+      <div>
+        <span class="badge">BEST VALUE · SAVE 70% WITH STARTER25</span>
+        <h2>All-in-One Pro Mega Suite v2.3 (Gumroad)</h2>
+        <div class="price"><s>$12.99</s> $9.74</div>
+        <ul>
+          <li><strong>150 PixelBurst VFX Sheets</strong> (3 matching biome palettes each)</li>
+          <li><strong>60 ShatterKnit Destruction Strips</strong> (4-Cut Boss, Chests, Pots, TNT)</li>
+          <li><strong>96 Retro 16-Bit .WAV SFX</strong> (3x pitch variants, zero repetition)</li>
+          <li><strong>Full Godot 4 Addon + 30 Shaders</strong> &amp; <strong>15 Unity 2D Assets</strong></li>
+          <li><strong>All 3 Unlimited Offline Pro Studios</strong> (generate FX on YOUR OWN sprites!)</li>
+          <li>Commercial license · Lifetime updates · Zero subscriptions</li>
+        </ul>
+      </div>
+      <a class="cta gold" href="https://lorialck.gumroad.com/l/indie-2d-fx-bundle/STARTER25" target="_blank" rel="noopener">Unlock Full Mega Suite on Gumroad ($9.74 - Auto 25% Off)</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge" style="background:rgba(56,189,248,.16);color:#38bdf8;">DIRECT ITCH.IO CHECKOUT · PAYPAL / CARD</span>
+        <h2>Pro Mega Suite v2.3 on itch.io</h2>
+        <div class="price"><s>$12.99</s> $9.74</div>
+        <ul>
+          <li><strong>Same Full 367-File v2.3 Mega Pack</strong> (350+ FX, 96 WAVs, 30 Godot Shaders)</li>
+          <li><strong>All 3 Unlimited Offline Pro Studios Included</strong> (HTML5, zero install)</li>
+          <li><strong>Direct PayPal, Visa &amp; Mastercard Checkout</strong> inside your itch.io library</li>
+          <li><strong>25% Off Launch / Winter Sale Price</strong> ($9.74 USD, no coupon needed during sale)</li>
+          <li><strong>Interactive HTML5 Asset Browser</strong> right on the itch.io page before buying</li>
+          <li>Commercial license · Drop straight into Godot 4, Unity 2D &amp; GameMaker</li>
+        </ul>
+      </div>
+      <a class="cta cyan" href="https://edwardlorian.itch.io/indie-2d-studio-mega-pack" target="_blank" rel="noopener">Get Full Mega Pack on itch.io ($9.74 - 25% Off)</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    Want to browse all 350+ effects interactively in your browser first?
+    <a href="https://edwardlorian.itch.io/indie-2d-studio-mega-pack" target="_blank" rel="noopener">Open Live Mega Pack Preview on itch.io</a>
+  </div>
+</div>
+</body>
+</html>

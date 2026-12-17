@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/game/vitriol.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/reagents/vitriol.tres" id="flask"]
+
+[resource]
+script = ExtResource("logic")
+texture = ExtResource("flask")
+tint = Color(0.65098039, 0.90588235, 0.31372549, 1)
+impact = &"vitriol"
+shortcut = &"select_vitriol"
